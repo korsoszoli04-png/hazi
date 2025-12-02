@@ -27,7 +27,7 @@ public class CarServiceGUI extends JFrame {
     private final SzervizTarolo szervizTarolo;
 
     public CarServiceGUI() {
-        // Inicializáljuk a fő panelt és az elrendezést
+        
         mainCardPanel = new JPanel();
         mainCardPanel.setLayout(new CardLayout());
         cardLayout = (CardLayout) mainCardPanel.getLayout();
@@ -64,13 +64,13 @@ public class CarServiceGUI extends JFrame {
         mainCardPanel.add(searchPanel, "searchCard");
         mainCardPanel.add(manipulacioPanel,"manipulacioCard");
 
-        //FŐ ABLAK ELRENDEZÉSE
+     
         getContentPane().setLayout(new BorderLayout());
         getContentPane().add(mainCardPanel, BorderLayout.CENTER);
         pack();//Átméretezés, hogy illeszkedjen a gombok köré
     } 
 
-            /**
+    /**
      * Létrehozza a Márkák eloszlását tartalmazó Map-et.
      * (Ide jönne a valós adatlekérdezés az UgyfelTarolo-ból!)
      */
@@ -87,7 +87,7 @@ public class CarServiceGUI extends JFrame {
         return EloszlasSzamol.getPenzEloszlasa(szervizTarolo, oraber);
     }
 
-    /**
+/**
  * Létrehozza a Csomagok eloszlását tartalmazó Map-et.
  * (Ez a metódus a valós lekérdezést szimulálja az UgyfelTarolo-ból)
  */
@@ -126,11 +126,11 @@ private void showChartWithData(Map<String, Double> data) {
     }
 
     private void showMarkakDiagram(ActionEvent evt) {
-        showChartWithData(createMarkakEloszlas()); // Adatok létrehozása és azonnali átadása
+        showChartWithData(createMarkakEloszlas());
     }
 
     private void showPenzEloszlasaDiagram(ActionEvent evt) {
-        showChartWithData(createPenzEloszlas()); // Adatok létrehozása és azonnali átadása
+        showChartWithData(createPenzEloszlas());
     }
 
     private void showCsomagokDiagram(ActionEvent evt) {
@@ -146,9 +146,6 @@ private void showChartWithData(Map<String, Double> data) {
         cardLayout.show(mainCardPanel, "manipulacioCard");
     }
     
-    // -------------------------------------------------------------------------
-    //                             ÜZLETI AKCIÓK
-    // -------------------------------------------------------------------------
     
     private void confirmDeleteAction(ActionEvent evt) {
         String licensePlate = deletePanel.getLicensePlate();

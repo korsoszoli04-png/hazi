@@ -2,7 +2,7 @@ package com.example;
 
 import javax.swing.*;
 import java.awt.event.ActionListener;
-import java.awt.*; // Importáljuk az összes AWT osztályt (BorderLayout, Dimension, stb.)
+import java.awt.*;
 
 public class CsomagManipulacio extends JPanel {
     private final JTextField alaptxt; 
@@ -12,9 +12,14 @@ public class CsomagManipulacio extends JPanel {
     private final JButton confirmSaveButton;
     private final JButton backButton; 
 
+    /**
+     * Konstruktor: Inicializálja a csomag manipulációs panelt.
+     * @param backAction A Vissza gomb akciója (visszaváltás menüre).
+     * @param confirmSaveAction A Mentés gomb akciója (adatok frissítése).
+     */
     public CsomagManipulacio(ActionListener backAction, ActionListener confirmSaveAction) {
-        // Inicializáljuk a mezőket
-        this.alaptxt = new JTextField("5"); // Kezdeti értékek a könnyebb teszteléshez
+
+        this.alaptxt = new JTextField("5");
         this.komforttxt1 = new JTextField("60");
         this.komforttxt2 = new JTextField("50");
         this.premiumtxt = new JTextField("15");
@@ -24,20 +29,18 @@ public class CsomagManipulacio extends JPanel {
         initComponents(backAction, confirmSaveAction);
     }
 
+    /**
+     * Inicializálja a komponenseket és beállítja az elrendezést (BoxLayout).
+     * @param backAction A Vissza gombhoz rendelt akció.
+     * @param confirmSaveAction A Mentés gombhoz rendelt akció.
+     */
     private void initComponents(ActionListener backAction, ActionListener confirmSaveAction) {
-        
-        // --- Action Listenerek ---
+    
         backButton.addActionListener(backAction);
         confirmSaveButton.addActionListener(confirmSaveAction);
 
-        // --- ELRENDEZÉS: A FŐ PANEL BOX LAYOUT-RA VÁLTVA (FÜGGŐLEGES) ---
-        // A panelek egymás alá kerülnek (Y_AXIS)
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS)); 
         
-        // --- 1. KOMPONENS BEÁLLÍTÁSA ---
-        
-        // Méret beállítása: A JTextField-nél a setColumns() metódust használjuk, 
-        // hogy a szélesség 30 karakternek feleljen meg.
         Dimension fieldSize = new Dimension(150, 30); 
     
     alaptxt.setPreferredSize(fieldSize);
@@ -60,12 +63,11 @@ public class CsomagManipulacio extends JPanel {
         backButton.setAlignmentX(Component.CENTER_ALIGNMENT);
 
 
-        // --- 2. KOMPONENSEK HOZZÁADÁSA ---
         
-        this.add(Box.createVerticalStrut(30)); // Felső margó
+        this.add(Box.createVerticalStrut(30));
         
         this.add(alaptxt);
-        this.add(Box.createVerticalStrut(10)); // Térköz
+        this.add(Box.createVerticalStrut(10));
         
         this.add(komforttxt1);
         this.add(Box.createVerticalStrut(10));
@@ -74,24 +76,23 @@ public class CsomagManipulacio extends JPanel {
         this.add(Box.createVerticalStrut(10));
         
         this.add(premiumtxt);
-        this.add(Box.createVerticalStrut(30)); // Térköz a gombok előtt
+        this.add(Box.createVerticalStrut(30));
 
-        // Gombok beillesztése egy FLOWLAYOUT-os segédpanelbe
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 100  ));
         buttonPanel.add(confirmSaveButton);
         buttonPanel.add(backButton);
-        
-        // A gombpanelt is be kell illeszteni a fő BoxLayout-ba
+    
         this.add(buttonPanel, BorderLayout.SOUTH);
     }
     
-    // --- VISSZAÁLLÍTOTT paintComponent METÓDUS (Címkék rajzolása) ---
-    // A feliratokat most a szövegmezőknél lévő Y koordinátákhoz kell igazítani.
+    /**
+     * Felülírja az alapértelmezett festési rutint a címkék manuális rajzolásához.
+     * @param g A grafikus kontextus.
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         int szelesseg=getWidth();
-        int magassag=getHeight();
         Graphics2D g2d = (Graphics2D) g;
         g2d.setColor(Color.DARK_GRAY);
         Font eredeti=getFont();
@@ -136,5 +137,4 @@ public class CsomagManipulacio extends JPanel {
         return premiumtxt.getText();
     }
 
-    // --- (A paintComponent metódus változatlanul a helyén marad) ---
 }
