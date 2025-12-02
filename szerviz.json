@@ -1,0 +1,35 @@
+{
+  "ABC-123": [
+    {
+      "rendszam": "ABC-123",
+      "alkatreszkoltseg": 20000,
+      "javitasraSzantOra": 1
+    },
+    {
+      "rendszam": "ABC-123",
+      "alkatreszkoltseg": 0,
+      "javitasraSzantOra": 1
+    }
+  ],
+  "XYZ-999": [
+    {
+      "rendszam": "XYZ-999",
+      "alkatreszkoltseg": 60000,
+      "javitasraSzantOra": 3
+    }
+  ],
+  "DEF-456": [
+    {
+      "rendszam": "DEF-456",
+      "alkatreszkoltseg": 150000,
+      "javitasraSzantOra": 5
+    }
+  ],
+  "GHI-789": [
+    {
+      "rendszam": "GHI-789",
+      "alkatreszkoltseg": 5000,
+      "javitasraSzantOra": 0
+    }
+  ]
+}

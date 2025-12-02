@@ -1,0 +1,10 @@
+Kiss Gábor,Budapest Minta u. 1.,ABC-123,Ford,PRÉMIUM
+Nagy Eszter,Szeged Fő tér 10.,XYZ-999,Opel,ALAP
+Tóth Károly,Debrecen Teszt fasor 3.,DEF-456,Toyota,KOMFORT
+Varga Zoltán,Pécs Szerviz út 7.,LMN-789,Audi,PRÉMIUM
+Bíró Dóra,Győr Rába krt. 2.,KJI-001,Honda,ALAP
+Fekete Levente,Szolnok Tisza krt. 14.,QWE-654,Ford,KOMFORT
+Horváth Ákos,Veszprém Vár utca 21.,RTY-111,BMW,PRÉMIUM
+Simon Petra,Eger Széchenyi tér 1.,GHJ-222,Suzuki,ALAP
+Orosz Lajos,Miskolc Acél út 3.,IOP-333,Volkswagen,KOMFORT
+Kovács Patrícia,Kaposvár Virág u. 9.,JKL-444,Ford,PRÉMIUM
